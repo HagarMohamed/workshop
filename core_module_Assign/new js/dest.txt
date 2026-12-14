@@ -1,0 +1,11 @@
+
+
+
+This is a note.
+
+
+
+copy data to another file 
+
+
+File copied using streams
