@@ -1,37 +1,54 @@
-
-
 // create a server using express
 
-const express = require('express'); 
+const express = require("express");
 const app = express();
 const port = 4000;
 
 app.use(express.json());
 
-// Define routes for user management
+const fs = require('fs');
 
+let count = 0;
 
-app.get('/', (req, res) => {
-  res.send('Hello, World!');
+app.get("/", (req, res) => {
+  res.send("Hello, World!");
 });
 
-app.post('/user', (req, res) => {
-  res.send('User added successfully');
+app.post("/user", (req, res) => {
+
+  const { name, age, email } = req.body;
+
+  if (!name || !age || !email) {
+    res.status(400).send("Invalid user data");
+    return;
+  }
+  
+  if(checkEmail(email)){
+    res.status(400).send("Email Exists")
+    return;
+
+  }
+
+  const insertedUser = {id: count + 1, name: name, age: age, email: email };
+  saveUserData(insertedUser)
+  count++;
+
+  res.status(200).send("User added successfully");
 });
 
-app.patch('/user/:id', (req, res) => {
+app.patch("/user/:id", (req, res) => {
   res.send(`User with ID ${req.params.id} updated successfully`);
 });
 
-app.delete('/user/:id', (req, res) => {
+app.delete("/user/:id", (req, res) => {
   res.send(`User with ID ${req.params.id} deleted successfully`);
 });
 
-app.get('/user/:id', (req, res) => {
+app.get("/user/:id", (req, res) => {
   res.send(`User with ID ${req.params.id} retrieved successfully`);
 });
 
-app.get('/user/getByName/:name', (req, res) => {
+app.get("/user/getByName/:name", (req, res) => {
   res.send(`User with name ${req.params.name} retrieved successfully`);
 });
 
@@ -39,3 +56,27 @@ app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
 });
 
+
+
+function getUserData() {
+    const users = JSON.parse(fs.readFileSync('./users.json', 'utf8'));
+    return users;
+}
+
+
+function saveUserData(userData) {
+    const users = getUserData();
+    users.push(userData);
+    fs.writeFileSync('./users.json', JSON.stringify(users, null, 2));
+}
+
+
+function checkEmail(email){
+    const users = getUserData();
+    const findetUser = users.find((user)=>user.email == email)
+    if(findetUser){
+        return true;
+    }else{
+        return false;
+    }
+}
