@@ -41,7 +41,17 @@ app.patch("/user/:id", (req, res) => {
 });
 
 app.delete("/user/:id", (req, res) => {
-  res.send(`User with ID ${req.params.id} deleted successfully`);
+    const userId = req.params.id;
+    const users = getUserData();
+    const updatedUsers = users.filter((user)=> user.id != userId)
+
+    if (updatedUsers.length === users.length) {
+        return res.status(404).json({ message: "User ID not found." });
+    }
+
+    fs.writeFileSync('./users.json', JSON.stringify(updatedUsers, null, 2));
+
+    res.send(`User with ID ${userId} deleted successfully`);
 });
 
 app.get("/user/:id", (req, res) => {
@@ -54,11 +64,11 @@ app.get("/user/:id", (req, res) => {
         return;
     }
     
-  res.status(400).send(`User with ID ${req.params.id} NotFound`);
+  res.status(400).send(`User with ID ${userId} NotFound`);
 });
 
 app.get("/user/getByName/:name", (req, res) => {
-  res.send(`User with name ${req.params.name} retrieved successfully`);
+  res.send(`User with name ${userId} retrieved successfully`);
 });
 
 app.listen(port, () => {
