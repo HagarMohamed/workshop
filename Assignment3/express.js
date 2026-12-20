@@ -68,7 +68,14 @@ app.get("/user/:id", (req, res) => {
 });
 
 app.get("/user/getByName/:name", (req, res) => {
-  res.send(`User with name ${userId} retrieved successfully`);
+
+    const users = getUserData();
+    const foundUser = users.find((user) => user.name === req.params.name)
+    if(foundUser){
+        res.status(200).send(foundUser);
+        return;
+    }
+  res.status(400).send(`User with name ${req.params.name} NotFound`);
 });
 
 app.listen(port, () => {
