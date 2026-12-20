@@ -37,7 +37,43 @@ app.post("/user", (req, res) => {
 });
 
 app.patch("/user/:id", (req, res) => {
-  res.send(`User with ID ${req.params.id} updated successfully`);
+
+    const userId = req.params.id;
+    const users = getUserData();
+
+    const foundedUser = users.find((user) => user.id == userId)
+
+    if(!foundedUser){
+        res.status(400).send("User Not Found")
+        return;
+    }
+    console.log("New Name1", foundedUser.name);
+    
+
+    if(req.body.name){
+        foundedUser.name = req.body.name
+    }
+     if(req.body.age){
+        foundedUser.age = req.body.age
+    }
+
+     if(req.body.email){
+        const exitedUserByEmail = users.find((user) => user.email === req.body.email)
+        if(!exitedUserByEmail){
+            foundedUser.email = req.body.email
+        }else{
+            res.status(400).send("Email Existed")
+            return;
+        }
+    }
+
+    console.log("New Name2", foundedUser.name);
+
+    fs.writeFileSync('./users.json', JSON.stringify(users, null, 2));
+    
+
+
+   res.send(`User with ID ${userId} updated successfully`);
 });
 
 app.delete("/user/:id", (req, res) => {
