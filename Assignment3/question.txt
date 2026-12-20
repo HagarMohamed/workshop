@@ -1,5 +1,5 @@
 
-// 1. What is the Node.js Event Loop?
+1. What is the Node.js Event Loop?
 
 // The Node.js Event Loop is the core mechanism
 //  that allows Node.js to perform non-blocking,
@@ -13,12 +13,7 @@
 
 
 
-
-
-
-
-
-// 2. What is Libuv and What Role Does It Play in Node.js?
+ 2. What is Libuv and What Role Does It Play in Node.js?
 
 // JavaScript (and the V8 engine) only understands how to execute JavaScript
 //  code—it does not know how to read files from a hard drive,
@@ -35,7 +30,7 @@
 
 
 
-//3.  How Does Node.js Handle Asynchronous Operations Under the Hood?
+3.  How Does Node.js Handle Asynchronous Operations Under the Hood?
 
 
 //Node.js handles asynchronous operations under the hood
@@ -51,7 +46,7 @@
 
 
 
-// 4. What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js?
+ 4. What is the Difference Between the Call Stack, Event Queue, and Event Loop in Node.js?
 
 //Call Stack:
 
@@ -80,7 +75,7 @@
 
 
 
-// 5. What is the Node.js Thread Pool and How to Set the Thread Pool Size?
+ 5. What is the Node.js Thread Pool and How to Set the Thread Pool Size?
 
 
 
@@ -108,8 +103,7 @@
 
 
 
-
-//  6. How Does Node.js Handle Blocking and Non-Blocking Code Execution? 
+  6. How Does Node.js Handle Blocking and Non-Blocking Code Execution? 
 
 
 

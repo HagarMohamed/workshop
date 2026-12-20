@@ -45,7 +45,16 @@ app.delete("/user/:id", (req, res) => {
 });
 
 app.get("/user/:id", (req, res) => {
-  res.send(`User with ID ${req.params.id} retrieved successfully`);
+
+    const userId = req.params.id;
+    const users = getUserData()
+    const foundedUser =  users.find((user)=> user.id == userId)
+    if(foundedUser){
+        res.status(200).send(foundedUser);
+        return;
+    }
+    
+  res.status(400).send(`User with ID ${req.params.id} NotFound`);
 });
 
 app.get("/user/getByName/:name", (req, res) => {
