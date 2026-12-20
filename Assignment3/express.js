@@ -90,6 +90,22 @@ app.delete("/user/:id", (req, res) => {
     res.send(`User with ID ${userId} deleted successfully`);
 });
 
+app.get("/user/filter", (req, res) =>{
+
+    console.log("log")
+    const users = getUserData();
+
+    const minAge = req.query.minAge
+    console.log(req.query.minAge, "aaaaaaa");
+    
+
+    const filteredUser = users.filter((user) => user.age >= minAge)
+
+    res.status(200).send(filteredUser)
+
+    
+});
+
 app.get("/user/:id", (req, res) => {
 
     const userId = req.params.id;
@@ -113,6 +129,8 @@ app.get("/user/getByName/:name", (req, res) => {
     }
   res.status(400).send(`User with name ${req.params.name} NotFound`);
 });
+
+
 
 app.listen(port, () => {
   console.log(`Server is running on http://localhost:${port}`);
